@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoalPredict | AI-Powered World Cup 2026 Predictions</title>
+  <meta name="description" content="The World Cup 2026 prediction game that actually uses AI. Pick your bracket, get AI-powered tips, and compete with fans worldwide. Free to play. Premium AI analysis available.">
+  <meta name="keywords" content="World Cup 2026, football predictions, bracket game, AI predictions, England, USA, soccer">
+  <meta property="og:title" content="GoalPredict | World Cup 2026 AI Prediction Game">
+  <meta property="og:description" content="Make your predictions. Back them with AI. Free to play, premium AI tips for £4.99.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://goalpredict.co.uk">
+  <meta property="og:image" content="https://goalpredict.co.uk/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GoalPredict | World Cup 2026 AI Prediction Game">
+  <meta name="twitter:description" content="Make your predictions. Back them with AI. Free to play.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold: #d4af37;
+      --gold-light: #e8c84a;
+      --gold-dim: rgba(212, 175, 55, 0.15);
+      --bg: #0a0a0a;
+      --bg-2: #111111;
+      --bg-3: #181818;
+      --white: #ffffff;
+      --grey: #999999;
+      --grey-light: #cccccc;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-tagline {
+      font-size: 0.75rem;
+      color: var(--grey);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212,175,55,0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--grey-light);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--grey);
+    }
+
+    .avatars {
+      display: flex;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .avatar:first-child { margin-left: 0; background: #1a73e8; }
+    .avatar:nth-child(2) { background: #c62828; }
+    .avatar:nth-child(3) { background: #2e7d32; }
+    .avatar:nth-child(4) { background: #6a1b9a; }
+
+    .proof-text strong {
+      color: var(--white);
+    }
+
+    /* SECTION SHARED */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      line-height: 1.05;
+    }
+
+    .section-sub {
+      color: var(--grey-light);
+      max-width: 540px;
+      font-size: 1.05rem;
+    }
+
+    /* HOW IT WORKS */
+    .how {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .step {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .step-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: var(--gold-dim);
+      line-height: 1;
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      letter-spacing: 0.05em;
+    }
+
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      color: var(--grey);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* TIERS */
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      background: var(--bg-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tier-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, var(--bg-2) 100%);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    .tier-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 0.5rem;
+    }
+
+    .tier-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    .tier-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      line-height: 1;
+    }
+
+    .tier-price sup {
+      font-size: 1.2rem;
+      vertical-align: top;
+      margin-top: 0.4rem;
+      display: inline-block;
+    }
+
+    .tier-price-note {
+      font-size: 0.85rem;
+      color: var(--grey);
+      margin-bottom: 2rem;
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+      color: var(--grey-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tier-features li:last-child {
+      border-bottom: none;
+    }
+
+    .tier-features li::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.2);
+      border: 1px solid var(--gold);
+      position: relative;
+      margin-top: 2px;
+    }
+
+    .tier-card.featured .tier-features li::before {
+      background: var(--gold);
+    }
+
+    /* PREDICTION FORM */
+    .form-section {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--grey-light);
+      letter-spacing: 0.03em;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--gold);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    select option {
+      background: #1a1a1a;
+    }
+
+    .form-submit {
+      margin-top: 1.5rem;
+    }
+
+    .form-submit .btn-primary {
+      width: 100%;
+      font-size: 1.05rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--grey);
+    }
+
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .form-divider span {
+      font-size: 0.78rem;
+      color: var(--grey);
+      white-space: nowrap;
+    }
+
+    .stripe-btn {
+      width: 100%;
+      background: #635bff;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.95rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: background 0.2s;
+    }
+
+    .stripe-btn:hover {
+      background: #4f47e5;
+    }
+
+    .stripe-icon {
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* NATIONS BAR */
+    .nations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .nation-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      transition: all 0.15s;
+      cursor: default;
+    }
+
+    .nation-chip.england {
+      border-color: rgba(255,255,255,0.3);
+      color: var(--white);
+    }
+
+    .nation-chip.usa {
+      border-color: rgba(60,120,220,0.5);
+      color: #6699ff;
+    }
+
+    .nation-chip.brazil {
+      border-color: rgba(50,200,80,0.4);
+      color: #4cd97b;
+    }
+
+    .nation-chip.france {
+      border-color: rgba(220,60,60,0.4);
+      color: #ff7070;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 3.5rem;
+    }
+
+    .stat {
+      background: var(--bg-2);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--grey);
+      margin-top: 0.25rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-legal {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 1rem;
+      }
+
+      .nav-tagline {
+        display: none;
+      }
+
+      section {
+        padding: 3.5rem 1.25rem;
+      }
+
+      .hero {
+        padding: 5rem 1.25rem 3rem;
+      }
+
+      .tiers {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* GLOW EFFECT */
+    .gold-glow {
+      text-shadow: 0 0 40px rgba(212,175,55,0.4);
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 1.2rem 0;
+      background: var(--gold);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #000;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      color: rgba(0,0,0,0.35);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Goal<span>Predict</span></a>
+  <span class="nav-tagline">World Cup 2026 Prediction Game</span>
+  <a href="#predict" class="nav-cta">Play Free</a>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>World Cup 2026</span><span class="marquee-dot">&#9679;</span>
+    <span>World Cup 2026</span><span class="marquee-dot">&#9679;</span>
+    <span>Mbappe</span><span class="marquee-dot">&#9679;</span>
+    <span>Vinicius Jr</span><span class="marquee-dot">&#9679;</span>
+    <span>Bellingham</span><span class="marquee-dot">&#9679;</span>
+    <span>AI Predictions</span><span class="marquee-dot">&#9679;</span>
+    <span>48 Teams</span><span class="marquee-dot">&#9679;</span>
+    <span>June 11 Kickoff</span><span class="marquee-dot">&#9679;</span>
+    <span>World Cup 2026</span><span class="marquee-dot">&#9679;</span>
+    <span>World Cup 2026</span><span class="marquee-dot">&#9679;</span>
+    <span>Mbappe</span><span class="marquee-dot">&#9679;</span>
+    <span>Vinicius Jr</span><span class="marquee-dot">&#9679;</span>
+    <span>Bellingham</span><span class="marquee-dot">&#9679;</span>
+    <span>AI Predictions</span><span class="marquee-dot">&#9679;</span>
+    <span>48 Teams</span><span class="marquee-dot">&#9679;</span>
+    <span>June 11 Kickoff</span><span class="marquee-dot">&#9679;</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position: relative; z-index: 1;">
+    <div class="hero-eyebrow">World Cup 2026 starts June 11 &bull; June 11, 2026</div>
+    <h1>Make your predictions.<br><em class="gold-glow">Back them with AI.</em></h1>
+    <p class="hero-sub">
+      Free to play. AI-powered tips. Real bragging rights.
+      England, USA, Brazil and 45 others fighting for it. Who do you fancy?
+    </p>
+    <div class="hero-actions">
+      <a href="#predict" class="btn-primary">Make Your Prediction</a>
+      <a href="#how" class="btn-secondary">How it works</a>
+    </div>
+    <div class="social-proof">
+      <div class="avatars">
+        <div class="avatar">JT</div>
+        <div class="avatar">MR</div>
+        <div class="avatar">SK</div>
+        <div class="avatar">CW</div>
+      </div>
+      <p class="proof-text">Join <strong>2,400+ fans</strong> already making predictions</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-label">Simple as a penalty shootout</div>
+    <h2 class="section-title">How GoalPredict Works</h2>
+    <p class="section-sub">Three steps between you and World Cup glory. No sign-up faff, just pick your winner and go.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-icon">&#127942;</div>
+        <h3>Pick Your Bracket</h3>
+        <p>Choose who you think wins the whole thing. Group stage results, knockout rounds, the lot. Your call, your prediction.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-icon">&#128172;</div>
+        <h3>Share With Friends</h3>
+        <p>Get your unique prediction link and send it to your mates. See whose bracket holds up as the tournament unfolds.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-icon">&#129302;</div>
+        <h3>Upgrade for AI Analysis</h3>
+        <p>Not sure about a knockout round call? Our AI crunches form, stats and history to give you the edge.</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-value">2,400+</div>
+        <div class="stat-label">Predictions made</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">48</div>
+        <div class="stat-label">Teams in the tournament</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">104</div>
+        <div class="stat-label">Matches to predict</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1</div>
+        <div class="stat-label">World Cup winner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-label">Choose your game</div>
+    <h2 class="section-title">Free. Or Get the AI Edge.</h2>
+    <p class="section-sub">Play for free and hold your own. Or let AI do the heavy lifting for less than a pint.</p>
+    <div class="tiers">
+
+      <div class="tier-card">
+        <div class="tier-label">Starter</div>
+        <div class="tier-name">Free Play</div>
+        <div class="tier-price">Free</div>
+        <div class="tier-price-note">No card needed. Just pick and go.</div>
+        <ul class="tier-features">
+          <li>Pick group stage results for all 12 groups</li>
+          <li>Choose your knockout bracket all the way to the final</li>
+          <li>Your unique shareable prediction link</li>
+          <li>Live leaderboard against friends</li>
+          <li>See how you stack up against 2,400+ fans</li>
+          <li>Email updates when results come in</li>
+        </ul>
+        <a href="#predict" class="btn-secondary" style="width:100%; text-align:center; display:block;">Start for Free</a>
+      </div>
+
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-label">Premium</div>
+        <div class="tier-name">AI Analysis</div>
+        <div class="tier-price"><sup>£</sup>4.99</div>
+        <div class="tier-price-note">One-off payment. Full tournament coverage.</div>
+        <ul class="tier-features">
+          <li>Everything in Free Play</li>
+          <li>AI-powered prediction for every single match</li>
+          <li>Daily form and injury updates fed into the model</li>
+          <li>Final winner prediction with full AI reasoning</li>
+          <li>Head-to-head statistical breakdowns</li>
+          <li>Upset alerts when our AI spots a shock result coming</li>
+          <li>Who do England need to avoid? The AI tells you.</li>
+        </ul>
+        <a href="https://buy.stripe.com/PLACEHOLDER" class="btn-primary" style="width:100%; text-align:center; display:block;">Get AI Access for £4.99</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PREDICTION FORM -->
+<section class="form-section" id="predict">
+  <div class="form-inner">
+    <div style="text-align: center; margin-bottom: 0.5rem;">
+      <div class="section-label">Make your call</div>
+      <h2 class="section-title">Who Wins the World Cup?</h2>
+      <p class="section-sub" style="margin: 0 auto;">Enter your prediction and we'll track it through the whole tournament. We reckon you'll want England. Or maybe the USA? Go on then.</p>
+    </div>
+    <div class="form-card">
+      <form onsubmit="event.preventDefault(); document.getElementById('form-success').style.display='block'; this.style.display='none';">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First name</label>
+            <input type="text" id="fname" name="fname" placeholder="Harry" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="harry@example.com" required>
+          </div>
+        </div>
+        <div class="form-group full" style="margin-bottom: 1rem;">
+          <label for="winner">Who wins the 2026 World Cup?</label>
+          <!-- Group assignments not yet confirmed — teams listed are confirmed qualifiers -->
+          <select id="winner" name="winner" required>
+            <option value="" disabled selected>Select your winner...</option>
+            <optgroup label="Favourites">
+              <option>England</option>
+              <option>France</option>
+              <option>Brazil</option>
+              <option>Argentina</option>
+              <option>Spain</option>
+              <option>Germany</option>
+              <option>Portugal</option>
+              <option>USA</option>
+            </optgroup>
+            <optgroup label="Host Nations">
+              <option>Mexico</option>
+              <option>Canada</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option>Netherlands</option>
+              <option>Belgium</option>
+              <option>Croatia</option>
+              <option>Norway</option>
+              <option>Switzerland</option>
+              <option>Scotland</option>
+              <option>Austria</option>
+              <option>Sweden</option>
+              <option>Turkey</option>
+              <option>Bosnia and Herzegovina</option>
+              <option>Czechia</option>
+            </optgroup>
+            <optgroup label="South America">
+              <option>Colombia</option>
+              <option>Uruguay</option>
+            </optgroup>
+            <optgroup label="Africa">
+              <option>Morocco</option>
+              <option>Senegal</option>
+              <option>South Africa</option>
+            </optgroup>
+            <optgroup label="Asia / Pacific">
+              <option>Japan</option>
+              <option>South Korea</option>
+              <option>Australia</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-primary">Lock In My Prediction &rarr;</button>
+        </div>
+        <p class="form-note">Free forever. No spam. Unsubscribe any time.</p>
+      </form>
+      <div id="form-success" style="display:none; text-align:center; padding: 2rem 0;">
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">&#9917;</div>
+        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">Prediction locked in.</h3>
+        <p style="color: var(--grey); margin-bottom: 1.5rem;">We'll track it through the entire tournament. Want the AI edge?</p>
+        <a href="https://buy.stripe.com/PLACEHOLDER" class="btn-primary">Upgrade to AI for £4.99</a>
+      </div>
+
+      <div class="form-divider">
+        <span>Want AI predictions for every match?</span>
+      </div>
+
+      <a href="https://buy.stripe.com/PLACEHOLDER" class="stripe-btn">
+        <span>Upgrade to Premium for £4.99</span>
+      </a>
+      <p class="form-note" style="margin-top: 0.6rem;">Secure payment via Stripe. One-off. No subscription.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NATIONS -->
+<section>
+  <div class="container" style="text-align: center;">
+    <div class="section-label">48 nations. One winner.</div>
+    <h2 class="section-title">Every Team. Your Pick.</h2>
+    <p class="section-sub" style="margin: 0 auto 2rem;">Is Mbappe finally winning it for France? Does Vinicius drag Brazil back to the top? Can England actually do it? And what about that USA home advantage?</p>
+    <div class="nations">
+      <span class="nation-chip england">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; England</span>
+      <span class="nation-chip usa">&#127482;&#127480; USA</span>
+      <span class="nation-chip brazil">&#127463;&#127479; Brazil</span>
+      <span class="nation-chip france">&#127467;&#127479; France</span>
+      <span class="nation-chip">&#127462;&#127479; Argentina</span>
+      <span class="nation-chip">&#127466;&#127480; Spain</span>
+      <span class="nation-chip">&#127465;&#127466; Germany</span>
+      <span class="nation-chip">&#127477;&#127481; Portugal</span>
+      <span class="nation-chip">&#127475;&#127473; Netherlands</span>
+      <span class="nation-chip">&#127463;&#127466; Belgium</span>
+      <span class="nation-chip">&#127474;&#127484; Morocco</span>
+      <span class="nation-chip">&#127471;&#127477; Japan</span>
+      <span class="nation-chip">&#127472;&#127479; South Korea</span>
+      <span class="nation-chip">&#127480;&#127475; Senegal</span>
+      <span class="nation-chip">+ 34 more</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Goal<span>Predict</span></div>
+  <p style="font-size: 0.85rem; color: var(--grey); margin-bottom: 0.75rem;">The World Cup prediction game that actually uses AI.</p>
+  <div class="footer-links">
+    <a href="#">Terms of Service</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Contact</a>
+    <a href="#">Responsible Gambling</a>
+  </div>
+  <p class="footer-legal">
+    GoalPredict is a prediction game for entertainment purposes only. No real money wagering.<br>
+    &copy; 2026 GoalPredict. All rights reserved. Not affiliated with FIFA or any football governing body.
+  </p>
+</footer>
+
+</body>
+</html>
